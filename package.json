@@ -1,0 +1,21 @@
+{
+  "name": "tiktok-promo-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free 7-day TikTok content planner for African ebook sellers. No API key, no account, works on a phone.",
+  "type": "module",
+  "author": "Habeeb Adesola",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  }
+}

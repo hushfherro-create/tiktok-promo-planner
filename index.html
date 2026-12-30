@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Free 7-day TikTok content planner for African ebook sellers. Hooks, scripts, captions, and posting times in WAT. No API key, no account."
+    />
+    <meta name="theme-color" content="#1e3d34" />
+    <meta name="author" content="Habeeb Adesola" />
+    <meta property="og:title" content="TikTok Promo Planner" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>TikTok Promo Planner — 7-day plans for ebook sellers</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Noto+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to planner</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <p class="eyebrow">Free · open source · works on your phone</p>
+        <h1>TikTok Promo Planner</h1>
+        <p class="lede">
+          Turn one ebook into a 7-day TikTok plan: hooks, scripts, captions,
+          hashtags, and posting times in WAT. Made for sellers on Selar, Payhip,
+          and similar stores in Nigeria, Ghana, Kenya, and francophone Africa.
+        </p>
+        <p class="byline">By Habeeb Adesola, ebook author and marketer in Akure</p>
+      </div>
+    </header>
+
+    <nav class="tool-nav" aria-label="Planner sections">
+      <div class="wrap tool-nav-inner">
+        <a href="#plan" data-section="plan">Plan</a>
+        <a href="#tips" data-section="tips">Tips</a>
+      </div>
+    </nav>
+
+    <main id="main" class="wrap">
+      <noscript>
+        <p class="noscript">This planner needs JavaScript. It still runs entirely in your browser, with no account and no API key.</p>
+      </noscript>
+
+      <section id="plan" class="tool" aria-labelledby="plan-title">
+        <h2 id="plan-title">Your ebook</h2>
+        <p class="intro">
+          Fill in the book once. The planner writes a week of TikTok posts from
+          templates on this device. Nothing is sent to an AI service. Your title,
+          blurb, and lessons stay in the words you typed, including when the plan
+          is in French.
+        </p>
+
+        <p id="sample-banner" class="sample-banner" hidden>
+          A sample ebook is loaded so you can see a full week. Replace it with
+          your own details when you are ready.
+          <a href="#results">See this week's plan</a>
+        </p>
+
+        <form id="plan-form" class="card" novalidate>
+          <label for="title">Ebook title</label>
+          <input id="title" name="title" maxlength="80" autocomplete="off" />
+
+          <label for="blurb">Short blurb</label>
+          <textarea id="blurb" name="blurb" maxlength="280" rows="3"></textarea>
+
+          <label for="audience">Target reader</label>
+          <textarea
+            id="audience"
+            name="audience"
+            maxlength="120"
+            rows="2"
+            placeholder="e.g. Nigerian women 25-40 in relationships"
+          ></textarea>
+
+          <label for="promise">Key promise or pain point</label>
+          <textarea id="promise" name="promise" maxlength="180" rows="2"></textarea>
+
+          <label for="lessons">3 to 5 key lessons, one per line</label>
+          <textarea id="lessons" name="lessons" rows="5"></textarea>
+
+          <div class="split">
+            <div>
+              <label for="price">Price</label>
+              <input id="price" name="price" inputmode="decimal" autocomplete="off" />
+            </div>
+            <div>
+              <label for="currency">Currency</label>
+              <select id="currency" name="currency"></select>
+            </div>
+          </div>
+
+          <label for="buyLink">Buy link</label>
+          <input
+            id="buyLink"
+            name="buyLink"
+            inputmode="url"
+            autocomplete="off"
+            placeholder="https://selar.com/your-book"
+          />
+
+          <fieldset class="tone-set">
+            <legend>Tone</legend>
+            <label class="choice"><input type="radio" name="tone" value="warm" /> Warm big-brother</label>
+            <label class="choice"><input type="radio" name="tone" value="bold" /> Bold</label>
+            <label class="choice"><input type="radio" name="tone" value="motivational" /> Motivational</label>
+            <label class="choice"><input type="radio" name="tone" value="playful" /> Playful</label>
+          </fieldset>
+
+          <p id="form-error" class="error" hidden></p>
+          <button type="submit" class="primary">Make the 7-day plan</button>
+          <div class="form-actions">
+            <button type="button" id="load-sample" class="text-button">Load sample ebook</button>
+            <button type="button" id="clear-form" class="text-button">Clear form</button>
+          </div>
+        </form>
+
+        <section id="results" class="results" hidden aria-labelledby="results-title">
+          <div class="results-head">
+            <h2 id="results-title">This week's plan</h2>
+            <p id="results-note" class="intro"></p>
+          </div>
+
+          <div class="lang-toggle" role="group" aria-label="Plan language">
+            <button type="button" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" data-lang="fr" aria-pressed="false">Français</button>
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="shuffle" class="copy-button">Shuffle the week</button>
+            <button type="button" id="copy-week" class="copy-button">Copy whole week</button>
+            <button type="button" id="export-txt" class="copy-button">Export .txt</button>
+            <button type="button" id="export-csv" class="copy-button">Export .csv</button>
+            <button type="button" id="copy-prompt" class="copy-button">Copy prompt for Grok</button>
+          </div>
+          <p id="results-help" class="fine-print">
+            Shuffle keeps your book details and writes a fresh mix of hooks,
+            formats, and posting times. The Grok prompt is optional: copy it and
+            paste it into Grok if you want more ideas. This planner itself needs
+            no API key.
+          </p>
+
+          <div id="day-list" class="day-list"></div>
+        </section>
+      </section>
+
+      <section id="tips" class="tool" aria-labelledby="tips-title">
+        <h2 id="tips-title">TikTok checklist</h2>
+        <p class="intro">
+          A short list of things that make the week easier to sell from. Ticks
+          stay on this device.
+        </p>
+        <div class="card progress-card">
+          <p id="tip-progress" class="progress-label">0 of 12 done</p>
+          <div class="progress-track" aria-hidden="true">
+            <div id="tip-bar" class="progress-bar"></div>
+          </div>
+        </div>
+        <div id="tip-list" class="card"></div>
+        <button type="button" id="reset-tips" class="text-button">Reset checklist</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          TikTok Promo Planner runs in your browser. It does not create an
+          account, and it does not store your book details on a server.
+        </p>
+        <p>
+          MIT licence. Built by Habeeb Adesola as an open-source project. Built
+          with Grok. Sister project:
+          <a href="https://ebook-launch-kit.apps.grok.bot">Ebook Launch Kit</a>.
+        </p>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
